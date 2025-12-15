@@ -27,3 +27,10 @@ spring:
 jwt:
   secret: exam_system_secret_key_abcdefghijklmnopqrstuvwxyz
   expiration: 86400
+
+# AI配置
+ai:
+  deepseek:
+    api-key: sk-c87eb1e228e14ada882db9eaed0cb5dd
+    api-url: https://api.deepseek.com/v1/chat/completions
+    model: deepseek-chat

@@ -104,3 +104,21 @@ Minimize operational complexity
 A. is correct because S3 Transfer Acceleration is support for high speed transfer in Edge location and you can upload it immediately. Also with multipart uploads your big file can be uploaded in parallel.
 
 B, C, D. is not minimize operational and fast when compare to answer A', 'medium', '["S3"]');
+
+-- AI解析表
+CREATE TABLE `ai_analysis` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `problem_id` bigint(20) NOT NULL COMMENT '题目ID',
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `content` text NOT NULL COMMENT 'AI解析内容(Markdown格式)',
+  `ai_model` varchar(100) DEFAULT NULL COMMENT 'AI模型名称',
+  `prompt_tokens` int(11) DEFAULT NULL COMMENT '输入token数',
+  `completion_tokens` int(11) DEFAULT NULL COMMENT '输出token数',
+  `total_tokens` int(11) DEFAULT NULL COMMENT '总token数',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_problem_user` (`problem_id`, `user_id`),
+  KEY `idx_problem_id` (`problem_id`),
+  KEY `idx_user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='AI解析表';
