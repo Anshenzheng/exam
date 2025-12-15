@@ -36,6 +36,18 @@
             (click)="showAnalysis()">
       查看解析
     </button>
+    
+    <button class="btn btn-ai" 
+            *ngIf="isSubmitted && !loadingAiAnalysis" 
+            (click)="getAiAnalysis()">
+      <i class="icon-ai"></i> AI智能解析
+    </button>
+    
+    <button class="btn btn-ai" 
+            *ngIf="loadingAiAnalysis" 
+            disabled>
+      <i class="icon-loading"></i> AI解析中...
+    </button>
   </div>
   
   <div class="answer-analysis" *ngIf="showAnswer">
@@ -47,6 +59,19 @@
     <div class="analysis" *ngIf="problem.analysis">
       <h3>答案解析</h3>
       <p>{{ problem.analysis }}</p>
+    </div>
+    
+    <!-- AI解析部分 -->
+    <div class="ai-analysis" *ngIf="aiAnalysis">
+      <div class="ai-analysis-header">
+        <h3>🤖 AI智能解析</h3>
+        <button class="btn btn-sm btn-outline" (click)="toggleAiAnalysis()">
+          {{ showAiAnalysis ? '隐藏AI解析' : '显示AI解析' }}
+        </button>
+      </div>
+      
+      <div class="ai-analysis-content" *ngIf="showAiAnalysis" [innerHTML]="aiAnalysisContent">
+      </div>
     </div>
   </div>
 </div>

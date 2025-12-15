@@ -1,14 +1,17 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Problem } from '../../models/problem.model';
+import { AiAnalysisService } from '../../services/ai-analysis.service';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-problem',
   templateUrl: './problem.component.html',
-  styleUrls: ['./problem.component.scss']
+  styleUrls: ['./problem.component.css']
 })
 export class ProblemComponent implements OnInit {
   @Input() problem: Problem | null = null;
   @Input() mode: string = 'practice'; // practice or exam
+  @Input() userId: number = 1; // 用户ID，从父组件传入
   @Output() answerSubmitted = new EventEmitter<{ answer: string, isCorrect: boolean }>();
   
   selectedOptions: string[] = [];
@@ -16,8 +19,17 @@ export class ProblemComponent implements OnInit {
   userAnswer = '';
   isSubmitted = false;
   isAnswerCorrect = false; // 新增：标记答案是否正确
+  
+  // AI解析相关属性
+  aiAnalysis: any = null;
+  showAiAnalysis = false;
+  loadingAiAnalysis = false;
+  aiAnalysisContent: SafeHtml = '';
 
-  constructor() { }
+  constructor(
+    private aiAnalysisService: AiAnalysisService,
+    private sanitizer: DomSanitizer
+  ) { }
 
   ngOnInit(): void {
   }
@@ -121,5 +133,63 @@ export class ProblemComponent implements OnInit {
     this.showAnswer = false;
     this.isSubmitted = false;
     this.isAnswerCorrect = false; // 重置答案正确性标记
+    this.aiAnalysis = null; // 重置AI解析
+    this.showAiAnalysis = false;
+    this.loadingAiAnalysis = false;
+    this.aiAnalysisContent = '';
+  }
+
+  /**
+   * 获取AI解析
+   */
+  getAiAnalysis(): void {
+    if (!this.problem || !this.problem.id) return;
+    
+    this.loadingAiAnalysis = true;
+    
+    this.aiAnalysisService.getOrGenerateAnalysis(this.problem.id, this.userId).subscribe({
+      next: (analysis) => {
+        this.aiAnalysis = analysis;
+        this.renderAiAnalysis();
+        this.showAiAnalysis = true;
+        this.loadingAiAnalysis = false;
+      },
+      error: (error) => {
+        console.error('获取AI解析失败:', error);
+        this.loadingAiAnalysis = false;
+        // 显示错误提示
+        this.aiAnalysis = {
+          content: '抱歉，AI解析生成失败。请稍后重试。'
+        };
+        this.renderAiAnalysis();
+        this.showAiAnalysis = true;
+      }
+    });
+  }
+
+  /**
+   * 切换AI解析显示状态
+   */
+  toggleAiAnalysis(): void {
+    this.showAiAnalysis = !this.showAiAnalysis;
+  }
+
+  /**
+   * 渲染AI解析内容（支持Markdown）
+   */
+  private renderAiAnalysis(): void {
+    if (!this.aiAnalysis || !this.aiAnalysis.content) return;
+    
+    // 简单的Markdown转换（可以根据需要引入更完整的Markdown解析库）
+    let htmlContent = this.aiAnalysis.content
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')  // 粗体
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')              // 斜体
+      .replace(/\n/g, '<br>')                           // 换行
+      .replace(/^### (.*$)/gim, '<h3>$1</h3>')          // 三级标题
+      .replace(/^## (.*$)/gim, '<h2>$1</h2>')           // 二级标题
+      .replace(/^# (.*$)/gim, '<h1>$1</h1>')            // 一级标题
+      .replace(/\[([^\]]+)\]\(([^\)]+)\)/g, '<a href="$2" target="_blank">$1</a>'); // 链接
+    
+    this.aiAnalysisContent = this.sanitizer.bypassSecurityTrustHtml(htmlContent);
   }
 }

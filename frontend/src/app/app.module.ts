@@ -18,7 +18,10 @@ import { ExamHistoryComponent } from './pages/exam-history/exam-history.componen
 // Pages
 import { HomeComponent } from './pages/home/home.component';
 import { PracticeComponent } from './pages/practice/practice.component';
-import { ExamDetailComponent } from './pages/exam-detail/exam-detail.component'; // 新增导入
+import { ExamDetailComponent } from './pages/exam-detail/exam-detail.component';
+
+// Services
+import { AiAnalysisService } from './services/ai-analysis.service';
 
 // Guards
 import { AuthGuard } from './services/auth.guard';
@@ -50,6 +53,7 @@ import { JwtInterceptor } from './services/jwt.interceptor';
   ],
   providers: [
     AuthGuard,
+    AiAnalysisService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: JwtInterceptor,
