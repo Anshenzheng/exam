@@ -1,0 +1,43 @@
+<div class="statistics-container">
+  <h2>学习统计</h2>
+  
+  <div class="statistics-section">
+    <h3>个人统计</h3>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ userStatistics.totalSubmissions || 0 }}</div>
+        <div class="stat-label">总答题数</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-value">{{ userStatistics.correctSubmissions || 0 }}</div>
+        <div class="stat-label">答对题数</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-value">{{ userStatistics.accuracy || '0.00%' }}</div>
+        <div class="stat-label">正确率</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="statistics-section">
+    <h3>系统统计</h3>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ overallStatistics.totalUsers || 0 }}</div>
+        <div class="stat-label">总用户数</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-value">{{ overallStatistics.totalProblems || 0 }}</div>
+        <div class="stat-label">总题数</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-value">{{ overallStatistics.totalSubmissions || 0 }}</div>
+        <div class="stat-label">总答题数</div>
+      </div>
+    </div>
+  </div>
+</div>

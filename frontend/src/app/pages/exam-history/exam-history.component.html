@@ -1,0 +1,46 @@
+<div class="exam-history-container">
+  <header class="header">
+    <button class="btn btn-secondary" (click)="goToHome()">返回主页</button>
+    <h1>考试历史记录</h1>
+  </header>
+
+  <div class="content">
+    <!-- 加载状态 -->
+    <div class="loading" *ngIf="loading">
+      <p>正在加载考试记录...</p>
+    </div>
+
+    <!-- 错误状态 -->
+    <div class="error" *ngIf="error && !loading">
+      <p>{{ error }}</p>
+      <button class="btn btn-primary" (click)="loadExamRecords()">重新加载</button>
+    </div>
+
+    <!-- 考试记录列表 -->
+    <div class="exam-records" *ngIf="!loading && !error">
+      <h2>历史记录</h2>
+      
+      <div class="no-records" *ngIf="examRecords.length === 0">
+        <p>暂无考试记录</p>
+      </div>
+      
+      <div class="record-list" *ngIf="examRecords.length > 0">
+        <div class="record-item" *ngFor="let record of examRecords">
+          <div class="record-header">
+            <h3>{{ record.title }}</h3>
+            <span class="score">得分: {{ record.score }}</span>
+          </div>
+          <div class="record-details">
+            <p><strong>考试时间:</strong> {{ record.startTime | date:'yyyy-MM-dd HH:mm:ss' }}</p>
+            <p><strong>考试时长:</strong> {{ record.duration }} 分钟</p>
+            <p *ngIf="record.endTime"><strong>结束时间:</strong> {{ record.endTime | date:'yyyy-MM-dd HH:mm:ss' }}</p>
+          </div>
+          <div class="record-actions">
+            <button class="btn btn-primary" (click)="viewExamDetail(record.id!)">查看详情</button>
+            <button class="btn btn-danger" (click)="deleteExamRecord(record.id!)">删除记录</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

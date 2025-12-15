@@ -1,0 +1,138 @@
+<div class="exam-container">
+  <!-- 考试设置界面 -->
+  <div class="exam-setup" *ngIf="!examStarted">
+    <h2>模拟考试</h2>
+    <div class="setup-form">
+      <div class="form-group">
+        <label for="exam-title">考试标题:</label>
+        <input type="text" id="exam-title" [(ngModel)]="examTitle" class="form-control">
+      </div>
+      
+      <div class="form-group">
+        <label for="exam-duration">考试时长 (分钟):</label>
+        <input type="number" id="exam-duration" [(ngModel)]="examDuration" class="form-control" min="1" max="180">
+      </div>
+      
+      <div class="form-group">
+        <label for="problem-count">题目数量:</label>
+        <input type="number" id="problem-count" [(ngModel)]="problemCount" (ngModelChange)="onProblemCountChange()" class="form-control" min="1" max="100">
+      </div>
+      
+      <div class="form-actions">
+        <button class="btn btn-primary" (click)="startExam()" [disabled]="problems.length === 0 || loadingProblems">
+          {{ loadingProblems ? '加载中...' : '开始考试' }}
+        </button>
+        <button class="btn btn-secondary" (click)="goToHome()">
+          取消考试
+        </button>
+      </div>
+      
+      <!-- 显示当前加载的题目数量 -->
+      <div class="problem-info" *ngIf="problems.length > 0">
+        <p>已加载 {{ problems.length }} 道题目</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 考试界面 -->
+  <div class="exam-content" *ngIf="examStarted && !examEnded">
+    <div class="exam-header">
+      <h2>{{ examTitle }}</h2>
+      <div class="timer">剩余时间: {{ formatTime(timeLeft) }}</div>
+      <button class="btn btn-danger btn-sm" (click)="endExam()">结束考试</button>
+    </div>
+    
+    <div class="exam-body">
+      <div class="problem-navigation">
+        <div class="problem-list">
+          <div class="problem-item" 
+               *ngFor="let problem of problems; let i = index"
+               [class.active]="i === currentProblemIndex"
+               [class.answered]="userAnswers.has(problem.id!)">
+            <button class="btn btn-sm" (click)="currentProblemIndex = i">
+              {{ i + 1 }}
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="problem-area">
+        <div class="problem-info">
+          <span>第 {{ currentProblemIndex + 1 }} 题 / 共 {{ problems.length }} 题</span>
+          <span class="problem-type">{{ getCurrentProblem()?.type === 'single' ? '单选题' : '多选题' }}</span>
+        </div>
+        
+        <div class="problem-content" *ngIf="getCurrentProblem()">
+          <h3>{{ getCurrentProblem()?.title }}</h3>
+          <p class="problem-description">{{ getCurrentProblem()?.description }}</p>
+          
+          <div class="options">
+            <div class="option" 
+                 *ngFor="let option of getOptions(getCurrentProblem()!)" 
+                 [class.selected]="isSelected(option.key)"
+                 (click)="selectOption(option.key)">
+              <span class="option-key">{{ option.key }}</span>
+              <span class="option-text">{{ option.text }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="exam-footer">
+      <button class="btn btn-secondary" 
+              (click)="goToPreviousProblem()" 
+              [disabled]="currentProblemIndex === 0">
+        上一题
+      </button>
+      
+      <button class="btn btn-primary" 
+              *ngIf="currentProblemIndex < problems.length - 1" 
+              (click)="goToNextProblem()">
+        下一题
+      </button>
+      
+      <button class="btn btn-success" 
+              *ngIf="currentProblemIndex === problems.length - 1" 
+              (click)="endExam()">
+        结束考试
+      </button>
+    </div>
+  </div>
+  
+  <!-- 考试结果界面 -->
+  <div class="exam-result" *ngIf="examEnded">
+    <h2>考试结束</h2>
+    <div class="result-summary">
+      <p>考试标题: {{ examTitle }}</p>
+      <p>答题时间: {{ examRecord?.startTime | date:'yyyy-MM-dd HH:mm:ss' }} - {{ examRecord?.endTime | date:'yyyy-MM-dd HH:mm:ss' }}</p>
+      <p>考试得分: <span class="score">{{ examRecord?.score || 0 }}</span></p>
+    </div>
+    
+    <div class="result-details">
+      <h3>答题详情</h3>
+      <div class="result-item" *ngFor="let problem of problems; let i = index">
+        <div class="result-question">
+          <span class="question-number">{{ i + 1 }}.</span>
+          <span class="question-title">{{ problem.title }}</span>
+          <span class="result-status" [class.correct]="isCorrect(problem)" [class.incorrect]="!isCorrect(problem)">
+            {{ isCorrect(problem) ? '正确' : '错误' }}
+          </span>
+        </div>
+        <div class="result-answer">
+          <p>你的答案: {{ userAnswers.get(problem.id!) || '未作答' }}</p>
+          <p>正确答案: {{ problem.answer }}</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="result-actions">
+      <button class="btn btn-primary" (click)="ngOnInit()">
+        再次考试
+      </button>
+      <button class="btn btn-secondary" (click)="goToHome()">
+        返回主页
+      </button>
+    </div>
+  </div>
+</div>

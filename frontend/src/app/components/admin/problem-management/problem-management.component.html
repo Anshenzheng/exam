@@ -1,0 +1,159 @@
+<div class="problem-management-container">
+  <div class="header">
+    <h2>题目管理</h2>
+    <div class="button-group">
+      <button class="btn btn-primary" (click)="createProblem()">
+        添加题目
+      </button>
+      <button class="btn btn-secondary" (click)="showBatchImportForm()">
+        批量导入
+      </button>
+    </div>
+  </div>
+
+  <!-- 题目列表 -->
+  <div class="problem-list" *ngIf="!showForm && !showBatchImport">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>标题</th>
+          <th>类型</th>
+          <th>难度</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let problem of problems">
+          <td>{{ problem.id }}</td>
+          <td>{{ problem.title }}</td>
+          <td>{{ problem.type === 'single' ? '单选题' : '多选题' }}</td>
+          <td>{{ problem.difficulty }}</td>
+          <td>
+            <button class="btn btn-sm btn-secondary" (click)="editProblem(problem)">
+              编辑
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="deleteProblem(problem.id!)">
+              删除
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 题目表单 -->
+  <div class="problem-form" *ngIf="showForm">
+    <h3>{{ isEditing ? '编辑题目' : '添加题目' }}</h3>
+    <form (ngSubmit)="saveProblem()">
+      <div class="form-group">
+        <label for="title">题目标题:</label>
+        <input type="text" id="title" [(ngModel)]="problemForm.title" class="form-control" required>
+      </div>
+
+      <div class="form-group">
+        <label for="description">题目描述:</label>
+        <textarea id="description" [(ngModel)]="problemForm.description" class="form-control" rows="3" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="type">题目类型:</label>
+          <select id="type" [(ngModel)]="problemForm.type" class="form-control">
+            <option value="single">单选题</option>
+            <option value="multiple">多选题</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="difficulty">难度:</label>
+          <select id="difficulty" [(ngModel)]="problemForm.difficulty" class="form-control">
+            <option value="easy">简单</option>
+            <option value="medium">中等</option>
+            <option value="hard">困难</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>选项:</label>
+        <div class="options-editor">
+          <div class="option-item" *ngFor="let (key, value) of getOptionsMap()">
+            <span class="option-key">{{ key }}</span>
+            <input type="text" [(ngModel)]="getOptionsMap()[key]" class="form-control option-value">
+            <button type="button" class="btn btn-sm btn-danger" (click)="removeOption(key)">删除</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" (click)="addOption()">添加选项</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="answer">正确答案:</label>
+        <input type="text" id="answer" [(ngModel)]="problemForm.answer" class="form-control" placeholder="单选题填选项字母，多选题填选项字母组合">
+      </div>
+
+      <div class="form-group">
+        <label for="analysis">答案解析:</label>
+        <textarea id="analysis" [(ngModel)]="problemForm.analysis" class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="tags">标签 (JSON格式):</label>
+        <input type="text" id="tags" [(ngModel)]="problemForm.tags" class="form-control" placeholder='例如: ["Java", "基础"]'>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelEdit()">取消</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 批量导入表单 -->
+  <div class="batch-import-form" *ngIf="showBatchImport">
+    <h3>批量导入题目</h3>
+    <div class="form-group">
+      <label for="batchProblems">题目数据 (JSON格式):</label>
+      <textarea id="batchProblems" [(ngModel)]="batchProblems" class="form-control" rows="15" placeholder='请输入题目数据，格式如下：
+[
+  {
+    "title": "题目标题",
+    "description": "题目描述",
+    "type": "single",
+    "options": "{\"A\":\"选项A\",\"B\":\"选项B\",\"C\":\"选项C\",\"D\":\"选项D\"}",
+    "answer": "A",
+    "analysis": "答案解析",
+    "difficulty": "easy",
+    "tags": "[\"标签1\", \"标签2\"]"
+  },
+  {
+    "title": "第二道题目标题",
+    "description": "第二道题目描述",
+    "type": "multiple",
+    "options": "{\"A\":\"选项A\",\"B\":\"选项B\",\"C\":\"选项C\",\"D\":\"选项D\"}",
+    "answer": "AB",
+    "analysis": "答案解析",
+    "difficulty": "medium",
+    "tags": "[\"标签1\", \"标签3\"]"
+  }
+]'></textarea>
+    </div>
+    
+    <div class="form-actions">
+      <button type="button" class="btn btn-primary" (click)="importBatchProblems()">导入</button>
+      <button type="button" class="btn btn-secondary" (click)="cancelEdit()">取消</button>
+    </div>
+    
+    <div class="import-instructions">
+      <h4>导入说明:</h4>
+      <ul>
+        <li>请确保输入的数据是有效的JSON格式</li>
+        <li>每个题目对象必须包含所有必需字段</li>
+        <li>options字段必须是JSON字符串格式</li>
+        <li>tags字段必须是JSON数组字符串格式</li>
+        <li>type字段只能是"single"或"multiple"</li>
+        <li>difficulty字段只能是"easy"、"medium"或"hard"</li>
+      </ul>
+    </div>
+  </div>
+</div>

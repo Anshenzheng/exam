@@ -1,0 +1,284 @@
+.practice-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  min-height: 100vh;
+  background: #fff;
+}
+
+.practice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e9ecef;
+  margin-bottom: 1rem;
+  
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+  }
+  
+  .progress-info {
+    font-size: 1rem;
+    color: #666;
+  }
+}
+
+.practice-content {
+  min-height: 60vh;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 2rem;
+  
+  p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+}
+
+.problem-wrapper {
+  margin-bottom: 2rem;
+  
+  .problem-header {
+    margin-bottom: 1rem;
+    
+    h2 {
+      font-size: 1.3rem;
+      color: #333;
+      margin: 0;
+    }
+  }
+}
+
+.exam-results {
+  h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 2rem;
+  }
+  
+  .score-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    
+    .score-item {
+      text-align: center;
+      
+      .label {
+        display: block;
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 0.5rem;
+      }
+      
+      .value {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: bold;
+        
+        &.correct {
+          color: #28a745;
+        }
+        
+        &.wrong {
+          color: #dc3545;
+        }
+        
+        &.score {
+          color: #007bff;
+        }
+      }
+    }
+  }
+  
+  .detailed-results {
+    h3 {
+      margin-bottom: 1rem;
+      color: #333;
+    }
+    
+    .result-item {
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      
+      .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        
+        .question-number {
+          font-weight: bold;
+        }
+        
+        .result-status {
+          padding: 0.25rem 0.5rem;
+          border-radius: 4px;
+          font-size: 0.8rem;
+          
+          &.correct {
+            background: #d4edda;
+            color: #155724;
+          }
+          
+          &.wrong {
+            background: #f8d7da;
+            color: #721c24;
+          }
+        }
+      }
+      
+      .result-content {
+        p {
+          margin: 0.5rem 0;
+          font-size: 0.9rem;
+          color: #495057;
+        }
+        
+        // 新增：解析部分样式
+        .analysis-section {
+          margin-top: 1rem;
+          
+          .btn-outline {
+            background: transparent;
+            border: 1px solid #007bff;
+            color: #007bff;
+            
+            &:hover {
+              background: #007bff;
+              color: #fff;
+            }
+          }
+          
+          .analysis-content {
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+            
+            p {
+              margin: 0;
+              font-size: 0.9rem;
+              color: #495057;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .exam-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+}
+
+.navigation-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  
+  .question-indicators-container {
+    display: flex;
+    align-items: center;
+    
+    .scroll-btn {
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 4px;
+      padding: 0.25rem 0.5rem;
+      margin: 0 0.25rem;
+      cursor: pointer;
+      
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+    
+    .question-indicators {
+      display: flex;
+      margin: 0 0.5rem;
+      
+      .indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border: 1px solid #dee2e6;
+        border-radius: 50%;
+        margin: 0 0.25rem;
+        cursor: pointer;
+        font-size: 0.8rem;
+        
+        &.active {
+          background: #007bff;
+          color: #fff;
+          border-color: #007bff;
+        }
+        
+        // 新增：已答题的题目显示为绿色
+        &.answered {
+          background: #28a745;
+          color: #fff;
+          border-color: #28a745;
+        }
+        
+        // 如果既是当前题又是已答题，则当前题的样式优先
+        &.active.answered {
+          background: #007bff;
+          color: #fff;
+          border-color: #007bff;
+        }
+      }
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .practice-container {
+    padding: 0.5rem;
+  }
+  
+  .practice-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .score-summary {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  
+  .navigation-controls {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .question-indicators-container {
+    width: 100%;
+    
+    .question-indicators {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+}

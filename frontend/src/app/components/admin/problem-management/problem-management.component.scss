@@ -1,0 +1,170 @@
+.problem-management-container {
+  padding: 20px;
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    
+    h2 {
+      margin: 0;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+    }
+  }
+  
+  .problem-list {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    overflow: hidden;
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      
+      thead {
+        background: #f8f9fa;
+        
+        th {
+          padding: 12px 15px;
+          text-align: left;
+          font-weight: 600;
+          border-bottom: 2px solid #dee2e6;
+        }
+      }
+      
+      tbody {
+        tr {
+          &:hover {
+            background: #f8f9fa;
+          }
+          
+          td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #dee2e6;
+            
+            &:last-child {
+              display: flex;
+              gap: 5px;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .problem-form, .batch-import-form {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+    
+    h3 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+      
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+      }
+      
+      .form-control {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 14px;
+        
+        &:focus {
+          outline: none;
+          border-color: #80bdff;
+          box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+      }
+      
+      textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+      }
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 15px;
+      
+      .form-group {
+        flex: 1;
+      }
+    }
+    
+    .options-editor {
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      padding: 10px;
+      
+      .option-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        
+        .option-key {
+          display: inline-block;
+          width: 30px;
+          height: 30px;
+          line-height: 30px;
+          text-align: center;
+          background: #007bff;
+          color: white;
+          border-radius: 50%;
+          font-weight: bold;
+        }
+        
+        .option-value {
+          flex: 1;
+        }
+      }
+    }
+    
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #dee2e6;
+    }
+    
+    .import-instructions {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 4px;
+      
+      h4 {
+        margin-top: 0;
+        margin-bottom: 10px;
+      }
+      
+      ul {
+        margin: 0;
+        padding-left: 20px;
+        
+        li {
+          margin-bottom: 5px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+.wrong-problems-container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+    
+    h2 {
+      margin: 0;
+      color: #333;
+    }
+    
+    .btn {
+      padding: 0.5rem 1rem;
+    }
+  }
+  
+  .content {
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+      
+      p {
+        font-size: 1.2rem;
+      }
+    }
+    
+    .wrong-problem-list {
+      .wrong-problem-item {
+        padding: 1.5rem;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        
+        .problem-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1rem;
+          padding-bottom: 0.5rem;
+          border-bottom: 1px solid #e9ecef;
+          
+          h3 {
+            margin: 0;
+            color: #333;
+          }
+          
+          .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.9rem;
+          }
+        }
+        
+        .problem-content {
+          .problem-description {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+          }
+          
+          .options {
+            margin-bottom: 1rem;
+            
+            .option {
+              display: flex;
+              align-items: center;
+              padding: 0.75rem;
+              margin-bottom: 0.25rem;
+              border: 1px solid #e9ecef;
+              border-radius: 4px;
+              
+              &.user-answer {
+                background: #fff3cd;
+                border-color: #ffeaa7;
+              }
+              
+              &.correct-answer {
+                background: #d4edda;
+                border-color: #c3e6cb;
+              }
+              
+              .option-key {
+                display: inline-block;
+                width: 24px;
+                height: 24px;
+                line-height: 24px;
+                text-align: center;
+                background: #007bff;
+                color: white;
+                border-radius: 50%;
+                margin-right: 0.75rem;
+                font-weight: bold;
+                font-size: 0.8rem;
+              }
+              
+              .option-text {
+                flex: 1;
+              }
+            }
+          }
+          
+          .user-answer-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 3px solid #007bff;
+            
+            p {
+              margin-bottom: 0.25rem;
+              
+              &:last-child {
+                margin-bottom: 0;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

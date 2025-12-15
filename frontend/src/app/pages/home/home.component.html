@@ -1,0 +1,134 @@
+<div class="home-container">
+  <header class="header">
+    <h1>在线刷题系统</h1>
+    <div class="user-info">
+      <span>欢迎，{{ username }}</span>
+      <button class="btn btn-outline" (click)="logout()">退出</button>
+    </div>
+  </header>
+
+  <div class="main-layout">
+    <nav class="sidebar">
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a routerLink="/home" routerLinkActive="active" class="nav-link">
+            <i class="icon-home"></i>
+            <span>主页</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/exam" routerLinkActive="active" class="nav-link">
+            <i class="icon-exam"></i>
+            <span>模拟考试</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/exam-history" routerLinkActive="active" class="nav-link"> <!-- 新增菜单项 -->
+            <i class="icon-history"></i>
+            <span>考试历史</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/wrong-problems" routerLinkActive="active" class="nav-link">
+            <i class="icon-wrong"></i>
+            <span>错题本</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/statistics" routerLinkActive="active" class="nav-link">
+            <i class="icon-stats"></i>
+            <span>学习统计</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/leaderboard" routerLinkActive="active" class="nav-link">
+            <i class="icon-leaderboard"></i>
+            <span>排行榜</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <div class="mode-selection">
+        <h2>选择练习模式</h2>
+        <div class="mode-options">
+          <div class="mode-option" [class.selected]="selectedMode === 'sequential'" (click)="selectedMode = 'sequential'">
+            <h3>顺序练习</h3>
+            <p>按题目顺序依次练习</p>
+          </div>
+          
+          <div class="mode-option" [class.selected]="selectedMode === 'random'" (click)="selectedMode = 'random'">
+            <h3>随机练习</h3>
+            <p>随机抽取题目进行练习</p>
+          </div>
+          
+          <div class="mode-option" [class.selected]="selectedMode === 'tag'" (click)="selectedMode = 'tag'">
+            <h3>专题练习</h3>
+            <p>根据标签筛选题目练习</p>
+          </div>
+          
+          <div class="mode-option" [class.selected]="selectedMode === 'exam'" (click)="selectedMode = 'exam'">
+            <h3>模拟考试</h3>
+            <p>模拟真实考试环境</p>
+          </div>
+        </div>
+        
+        <div class="tag-selection" *ngIf="selectedMode === 'tag'">
+          <label for="tag-select">选择专题标签:</label>
+          <select id="tag-select" [(ngModel)]="selectedTag" class="form-control">
+            <option value="">请选择标签</option>
+            <option *ngFor="let tag of tags" [value]="tag">{{ tag }}</option>
+          </select>
+        </div>
+        
+        <button class="btn btn-primary start-btn" (click)="startPractice()" [disabled]="selectedMode === 'tag' && !selectedTag">
+          开始练习
+        </button>
+      </div>
+      
+      <div class="problem-list">
+        <h2>题目列表</h2>
+        <div class="problems">
+          <div class="problem-item" *ngFor="let problem of problems; let i = index">
+            <h3>{{ (currentPage - 1) * itemsPerPage + i + 1 }}. {{ problem.title }}</h3>
+            <p class="problem-type">{{ problem.type === 'single' ? '单选题' : '多选题' }}</p>
+            <p class="problem-difficulty">{{ problem.difficulty }}</p>
+          </div>
+        </div>
+        
+        <!-- 分页控件 -->
+        <div class="pagination" *ngIf="totalPages > 1">
+          <button class="btn btn-outline" (click)="changePage(1)" [disabled]="currentPage === 1">
+            首页
+          </button>
+          <button class="btn btn-outline" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+            上一页
+          </button>
+          
+          <span class="page-numbers">
+            <button 
+              *ngFor="let page of getPageNumbers()" 
+              class="btn" 
+              [class.btn-primary]="page === currentPage"
+              [class.btn-outline]="page !== currentPage"
+              (click)="changePage(page)">
+              {{ page }}
+            </button>
+          </span>
+          
+          <button class="btn btn-outline" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+            下一页
+          </button>
+          <button class="btn btn-outline" (click)="changePage(totalPages)" [disabled]="currentPage === totalPages">
+            末页
+          </button>
+          
+          <span class="page-info">
+            第 {{ currentPage }} / {{ totalPages }} 页，共 {{ allProblems.length }} 题
+          </span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

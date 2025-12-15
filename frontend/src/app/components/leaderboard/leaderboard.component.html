@@ -1,0 +1,69 @@
+<div class="leaderboard-container">
+  <h2>排行榜</h2>
+  
+  <div class="leaderboard-section">
+    <h3>总排行榜</h3>
+    <div class="leaderboard-table">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>用户名</th>
+            <th>正确答题数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of overallLeaderboard; let i = index">
+            <td>
+              <span class="rank" [class.top3]="i < 3">
+                {{ i + 1 }}
+              </span>
+            </td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.correctCount }}</td>
+          </tr>
+          <tr *ngIf="overallLeaderboard.length === 0">
+            <td colspan="3" class="no-data">暂无数据</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div class="leaderboard-section">
+    <h3>标签排行榜</h3>
+    <div class="tag-selector">
+      <label for="tag-select">选择标签:</label>
+      <select id="tag-select" [(ngModel)]="selectedTag" (change)="onTagChange()" class="form-control">
+        <option value="">请选择标签</option>
+        <option *ngFor="let tag of tags" [value]="tag">{{ tag }}</option>
+      </select>
+    </div>
+    
+    <div class="leaderboard-table" *ngIf="selectedTag">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>用户名</th>
+            <th>正确答题数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of tagLeaderboard; let i = index">
+            <td>
+              <span class="rank" [class.top3]="i < 3">
+                {{ i + 1 }}
+              </span>
+            </td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.correctCount }}</td>
+          </tr>
+          <tr *ngIf="tagLeaderboard.length === 0">
+            <td colspan="3" class="no-data">暂无数据</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

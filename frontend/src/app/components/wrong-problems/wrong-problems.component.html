@@ -1,0 +1,123 @@
+<div class="wrong-problems-container">
+  <div class="header">
+    <h2>我的错题本</h2>
+    <div class="header-actions">
+      <button class="btn btn-secondary" (click)="goToHome()">
+        返回主页
+      </button>
+      <button class="btn btn-danger" (click)="removeAllWrongProblems()" [disabled]="wrongProblems.length === 0">
+        清空所有错题
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="empty-state" *ngIf="wrongProblems.length === 0">
+      <p>暂无错题记录</p>
+    </div>
+
+    <div class="wrong-problem-list" *ngIf="wrongProblems.length > 0">
+      <!-- 分页控件 -->
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button class="btn btn-outline" (click)="changePage(1)" [disabled]="currentPage === 1">
+          首页
+        </button>
+        <button class="btn btn-outline" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+          上一页
+        </button>
+        
+        <span class="page-numbers">
+          <button 
+            *ngFor="let page of getPageNumbers()" 
+            class="btn" 
+            [class.btn-primary]="page === currentPage"
+            [class.btn-outline]="page !== currentPage"
+            (click)="changePage(page)">
+            {{ page }}
+          </button>
+        </span>
+        
+        <button class="btn btn-outline" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+          下一页
+        </button>
+        <button class="btn btn-outline" (click)="changePage(totalPages)" [disabled]="currentPage === totalPages">
+          末页
+        </button>
+        
+        <span class="page-info">
+          第 {{ currentPage }} / {{ totalPages }} 页，共 {{ wrongProblems.length }} 题
+        </span>
+      </div>
+      
+      <div class="wrong-problem-item" *ngFor="let wp of getCurrentPageWrongProblems()">
+        <div class="problem-header">
+          <h3>{{ getProblem(wp.problemId)?.title }}</h3>
+          <button class="btn btn-sm btn-outline" (click)="removeWrongProblem(wp.problemId)">
+            移除
+          </button>
+        </div>
+
+        <div class="problem-content">
+          <p class="problem-description">{{ getProblem(wp.problemId)?.description }}</p>
+
+          <div class="options">
+            <div class="option" 
+                 *ngFor="let option of getOptions(getProblem(wp.problemId)!)" 
+                 [class.user-answer]="wp.userAnswer.includes(option.key)"
+                 [class.correct-answer]="getProblem(wp.problemId)?.answer && getProblem(wp.problemId)!.answer.includes(option.key)">
+              <span class="option-key">{{ option.key }}</span>
+              <span class="option-text">{{ option.text }}</span>
+            </div>
+          </div>
+
+          <div class="user-answer-info">
+            <p>你的答案: {{ wp.userAnswer }}</p>
+            <p>正确答案: {{ getProblem(wp.problemId)?.answer }}</p>
+          </div>
+          
+          <!-- 新增：解析显示按钮和内容 -->
+          <div class="analysis-section">
+            <button class="btn btn-sm btn-outline" (click)="toggleAnalysis(wp.problemId)">
+              {{ isAnalysisVisible(wp.problemId) ? '隐藏解析' : '显示解析' }}
+            </button>
+            <div class="analysis-content" *ngIf="isAnalysisVisible(wp.problemId) && getProblem(wp.problemId)?.analysis">
+              <p><strong>解析:</strong> {{ getProblem(wp.problemId)?.analysis }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 分页控件 -->
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button class="btn btn-outline" (click)="changePage(1)" [disabled]="currentPage === 1">
+          首页
+        </button>
+        <button class="btn btn-outline" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+          上一页
+        </button>
+        
+        <span class="page-numbers">
+          <button 
+            *ngFor="let page of getPageNumbers()" 
+            class="btn" 
+            [class.btn-primary]="page === currentPage"
+            [class.btn-outline]="page !== currentPage"
+            (click)="changePage(page)">
+            {{ page }}
+          </button>
+        </span>
+        
+        <button class="btn btn-outline" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+          下一页
+        </button>
+        <button class="btn btn-outline" (click)="changePage(totalPages)" [disabled]="currentPage === totalPages">
+          末页
+        </button>
+        
+        <span class="page-info">
+          第 {{ currentPage }} / {{ totalPages }} 页，共 {{ wrongProblems.length }} 题
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

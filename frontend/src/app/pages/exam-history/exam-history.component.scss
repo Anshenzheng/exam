@@ -1,0 +1,100 @@
+.exam-history-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  min-height: 100vh;
+  background: #fff;
+}
+
+.header {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e9ecef;
+  margin-bottom: 1rem;
+  
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+  }
+}
+
+.content {
+  min-height: 60vh;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 2rem;
+  
+  p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+}
+
+.exam-records {
+  h2 {
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 1rem;
+  }
+  
+  .no-records {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+  }
+  
+  .record-list {
+    .record-item {
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      
+      .record-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        
+        h3 {
+          margin: 0;
+          font-size: 1.1rem;
+          color: #333;
+        }
+        
+        .score {
+          font-weight: bold;
+          color: #007bff;
+        }
+      }
+      
+      .record-details {
+        p {
+          margin: 0.25rem 0;
+          font-size: 0.9rem;
+          color: #666;
+        }
+      }
+      
+      .record-actions {
+        margin-top: 0.5rem;
+        text-align: right;
+      }
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .exam-history-container {
+    padding: 0.5rem;
+  }
+  
+  .record-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}

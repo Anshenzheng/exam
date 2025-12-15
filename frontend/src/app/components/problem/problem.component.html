@@ -1,0 +1,52 @@
+<div class="problem-container" *ngIf="problem">
+  <div class="problem-header">
+    <h2>{{ problem.title }}</h2>
+    <div class="problem-meta">
+      <span class="problem-type">{{ problem.type === 'single' ? '单选题' : '多选题' }}</span>
+      <span class="problem-difficulty">{{ problem.difficulty }}</span>
+    </div>
+  </div>
+  
+  <div class="problem-content">
+    <p class="problem-description">{{ problem.description }}</p>
+    
+    <div class="options">
+      <div class="option" 
+           *ngFor="let option of getOptions()" 
+           [class.selected]="isSelected(option.key)"
+           [class.correct]="isCorrectOption(option.key)"
+           [class.wrong]="isWrongSelectedOption(option.key)"
+           [class.disabled]="isSubmitted"
+           (click)="onOptionSelect(option.key)">
+        <span class="option-key">{{ option.key }}</span>
+        <span class="option-text">{{ option.text }}</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="problem-actions">
+    <button class="btn btn-primary" 
+            (click)="submitAnswer()" 
+            [disabled]="!userAnswer || isSubmitted">
+      {{ isSubmitted ? '已提交' : '提交答案' }}
+    </button>
+    
+    <button class="btn btn-secondary" 
+            *ngIf="mode === 'practice' && !showAnswer" 
+            (click)="showAnalysis()">
+      查看解析
+    </button>
+  </div>
+  
+  <div class="answer-analysis" *ngIf="showAnswer">
+    <div class="correct-answer">
+      <h3>正确答案</h3>
+      <p>{{ problem.answer }}</p>
+    </div>
+    
+    <div class="analysis" *ngIf="problem.analysis">
+      <h3>答案解析</h3>
+      <p>{{ problem.analysis }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,112 @@
+<div class="practice-container">
+  <header class="practice-header">
+    <button class="btn btn-outline" (click)="goBack()">
+      <i class="icon-back"></i> 返回
+    </button>
+    <h1 *ngIf="!examMode || examMode === 'practice' || examMode === 'sequential' || examMode === 'random' || examMode === 'tag'">练习模式 - {{ examMode === 'sequential' ? '顺序练习' : examMode === 'random' ? '随机练习' : examMode === 'tag' ? '专题练习' : '' }}</h1>
+    <h1 *ngIf="examMode === 'exam'">模拟考试</h1>
+    <div class="progress-info" *ngIf="problems.length > 0 && !examFinished">
+      {{ currentIndex + 1 }} / {{ problems.length }}
+    </div>
+  </header>
+
+  <div class="practice-content">
+    <!-- 题目内容 -->
+    <div class="problem-wrapper" *ngIf="problem && !examFinished">
+      <div class="problem-header">
+        <h2>第{{ currentIndex + 1 }}题：{{ problem.title }}</h2>
+      </div>
+      <app-problem 
+        [problem]="problem" 
+        [mode]="examMode === 'exam' ? 'exam' : 'practice'"
+        (answerSubmitted)="submitAnswer($event.answer, $event.isCorrect)">
+      </app-problem>
+    </div>
+
+    <!-- 考试结果 -->
+    <div class="exam-results" *ngIf="examFinished">
+      <h2>考试结果</h2>
+      <div class="score-summary">
+        <div class="score-item">
+          <span class="label">总题数:</span>
+          <span class="value">{{ examResults.total }}</span>
+        </div>
+        <div class="score-item">
+          <span class="label">正确题数:</span>
+          <span class="value correct">{{ examResults.correct }}</span>
+        </div>
+        <div class="score-item">
+          <span class="label">错误题数:</span>
+          <span class="value wrong">{{ examResults.wrong }}</span>
+        </div>
+        <div class="score-item">
+          <span class="label">得分:</span>
+          <span class="value score">{{ examResults.score }}</span>
+        </div>
+      </div>
+
+      <div class="detailed-results">
+        <h3>答题详情</h3>
+        <div class="result-item" *ngFor="let detail of examResults.details; let i = index">
+          <div class="result-header">
+            <span class="question-number">第{{ i + 1 }}题</span>
+            <span class="result-status" [class.correct]="detail.isCorrect" [class.wrong]="!detail.isCorrect">
+              {{ detail.isCorrect ? '正确' : '错误' }}
+            </span>
+          </div>
+          <div class="result-content">
+            <p><strong>题目:</strong> {{ problems[i].title }}</p>
+            <p><strong>你的答案:</strong> {{ detail.userAnswer }}</p>
+            <p><strong>正确答案:</strong> {{ detail.correctAnswer }}</p>
+            <!-- 新增：解析显示按钮和内容 -->
+            <div class="analysis-section">
+              <button class="btn btn-sm btn-outline" (click)="toggleAnalysis(i)">
+                {{ showAnalysis[i] ? '隐藏解析' : '显示解析' }}
+              </button>
+              <div class="analysis-content" *ngIf="showAnalysis[i] && problems[i].analysis">
+                <p><strong>解析:</strong> {{ problems[i].analysis }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-actions">
+        <button class="btn btn-primary" (click)="restartExam()">重新考试</button>
+        <button class="btn btn-secondary" (click)="goBack()">返回主页</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导航控件 -->
+  <div class="navigation-controls" *ngIf="problem && problems.length > 0 && !examFinished">
+    <button class="btn btn-secondary" (click)="goToProblem(currentIndex - 1)" [disabled]="currentIndex === 0">
+      上一题
+    </button>
+    
+    <div class="question-indicators-container">
+      <button class="scroll-btn" (click)="scrollIndicatorsBackward()" [disabled]="indicatorStart === 0">
+        &lt;
+      </button>
+      
+      <div class="question-indicators">
+        <span 
+          *ngFor="let p of problems | slice:indicatorStart:indicatorEnd; let i = index" 
+          class="indicator" 
+          [class.active]="(i + indicatorStart) === currentIndex"
+          [class.answered]="answeredQuestions[i + indicatorStart]"
+          (click)="goToProblem(i + indicatorStart)">
+          {{ i + indicatorStart + 1 }}
+        </span>
+      </div>
+      
+      <button class="scroll-btn" (click)="scrollIndicatorsForward()" [disabled]="indicatorEnd >= problems.length">
+        &gt;
+      </button>
+    </div>
+    
+    <button class="btn btn-primary" (click)="currentIndex < problems.length - 1 ? goToProblem(currentIndex + 1) : finishExam()">
+      {{ (currentIndex === problems.length - 1 && examMode === 'exam') ? '提交考试' : (currentIndex === problems.length - 1 ? '已完成' : '下一题') }}
+    </button>
+  </div>
+</div>

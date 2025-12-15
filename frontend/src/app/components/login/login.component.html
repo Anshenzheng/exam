@@ -1,0 +1,58 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2 *ngIf="isLoginMode">用户登录</h2>
+    <h2 *ngIf="!isLoginMode">用户注册</h2>
+    
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+    
+    <form [formGroup]="loginForm" *ngIf="isLoginMode" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">用户名:</label>
+        <input type="text" id="username" formControlName="username" class="form-control">
+      </div>
+      
+      <div class="form-group">
+        <label for="password">密码:</label>
+        <input type="password" id="password" formControlName="password" class="form-control">
+      </div>
+      
+      <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid">登录</button>
+    </form>
+    
+    <form [formGroup]="registerForm" *ngIf="!isLoginMode" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="reg-username">用户名:</label>
+        <input type="text" id="reg-username" formControlName="username" class="form-control">
+        <div class="error" *ngIf="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+          用户名至少4个字符
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="reg-password">密码:</label>
+        <input type="password" id="reg-password" formControlName="password" class="form-control">
+        <div class="error" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+          密码至少6个字符
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="reg-email">邮箱:</label>
+        <input type="email" id="reg-email" formControlName="email" class="form-control">
+        <div class="error" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+          请输入有效的邮箱地址
+        </div>
+      </div>
+      
+      <button type="submit" class="btn btn-primary" [disabled]="registerForm.invalid">注册</button>
+    </form>
+    
+    <div class="switch-mode">
+      <button class="btn btn-link" (click)="switchMode()">
+        {{ isLoginMode ? '没有账号？立即注册' : '已有账号？立即登录' }}
+      </button>
+    </div>
+  </div>
+</div>
