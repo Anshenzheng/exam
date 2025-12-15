@@ -18,4 +18,7 @@ public interface ProblemService {
     
     // 新增：获取所有题目标签
     List<String> findAllTags();
+    
+    // 新增：获取AI智能解析
+    String getAiAnalysis(Problem problem);
 }

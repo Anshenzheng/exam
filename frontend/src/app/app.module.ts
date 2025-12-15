@@ -15,6 +15,9 @@ import { ExamComponent } from './components/exam/exam.component';
 import { LeaderboardComponent } from './components/leaderboard/leaderboard.component';
 import { ExamHistoryComponent } from './pages/exam-history/exam-history.component';
 
+// Pipes
+import { SafeHtmlPipe } from './pipes/safe-html.pipe';
+
 // Pages
 import { HomeComponent } from './pages/home/home.component';
 import { PracticeComponent } from './pages/practice/practice.component';
@@ -39,7 +42,8 @@ import { JwtInterceptor } from './services/jwt.interceptor';
     ExamHistoryComponent,
     HomeComponent,
     PracticeComponent,
-    ExamDetailComponent // 新增声明
+    ExamDetailComponent, // 新增声明
+    SafeHtmlPipe // 注册SafeHtml管道
   ],
   imports: [
     BrowserModule,

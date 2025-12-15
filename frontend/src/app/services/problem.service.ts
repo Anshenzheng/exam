@@ -48,4 +48,9 @@ export class ProblemService {
       })
     );
   }
+  
+  // 新增：获取AI智能解析
+  getAiAnalysis(problemId: number): Observable<string> {
+    return this.http.get<string>(`${this.apiUrl}/${problemId}/ai-analysis`);
+  }
 }

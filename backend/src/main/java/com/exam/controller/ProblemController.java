@@ -7,6 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 
 @RestController
 @RequestMapping("/api/problems")
@@ -54,5 +56,17 @@ public class ProblemController {
     public ResponseEntity<List<String>> getAllTags() {
         List<String> tags = problemService.findAllTags();
         return ResponseEntity.ok(tags);
+    }
+    
+    // 新增：获取AI智能解析
+    @GetMapping("/{id}/ai-analysis")
+    public ResponseEntity<String> getAiAnalysis(@PathVariable Long id) {
+        return problemService.findById(id)
+                .map(problem -> {
+                    // 调用AI解析服务获取解析内容
+                    String aiAnalysis = problemService.getAiAnalysis(problem);
+                    return ResponseEntity.ok(aiAnalysis);
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
 }
