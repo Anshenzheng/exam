@@ -27,3 +27,14 @@ spring:
 jwt:
   secret: exam_system_secret_key_abcdefghijklmnopqrstuvwxyz
   expiration: 86400
+
+# DeepSeek AI API 配置
+ai:
+  deepseek:
+    api:
+      # 请在这里配置你的DeepSeek API密钥
+      key: sk-c87eb1e228e14ada882db9eaed0cb5dd
+      # API请求地址，默认为官方地址
+      url: https://api.deepseek.com/v1/chat/completions
+    # 使用的模型，默认为deepseek-chat
+    model: deepseek-chat

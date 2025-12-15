@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Problem } from '../../models/problem.model';
+import { ProblemService } from '../../services/problem.service';
 
 @Component({
   selector: 'app-problem',
@@ -16,8 +17,12 @@ export class ProblemComponent implements OnInit {
   userAnswer = '';
   isSubmitted = false;
   isAnswerCorrect = false; // 新增：标记答案是否正确
+  aiAnalysis: string | null = null;
+  showAiAnalysis = false;
+  isAiAnalysisLoading = false;
+  aiAnalysisError: string | null = null;
 
-  constructor() { }
+  constructor(private problemService: ProblemService) { }
 
   ngOnInit(): void {
   }
@@ -121,5 +126,37 @@ export class ProblemComponent implements OnInit {
     this.showAnswer = false;
     this.isSubmitted = false;
     this.isAnswerCorrect = false; // 重置答案正确性标记
+    this.aiAnalysis = null;
+    this.showAiAnalysis = false;
+    this.isAiAnalysisLoading = false;
+    this.aiAnalysisError = null;
+  }
+
+  // AI智能解析功能
+  getAiAnalysis(): void {
+    if (!this.problem || this.isAiAnalysisLoading) return;
+    
+    this.isAiAnalysisLoading = true;
+    this.aiAnalysisError = null;
+    
+    this.problemService.getAiAnalysis(this.problem.id!).subscribe(
+      (analysis: string) => {
+        this.aiAnalysis = analysis;
+        this.showAiAnalysis = true;
+        this.isAiAnalysisLoading = false;
+      },
+      (error) => {
+        this.aiAnalysisError = '获取AI解析失败，请稍后重试';
+        this.isAiAnalysisLoading = false;
+        console.error('AI解析错误:', error);
+      }
+    );
+  }
+
+  // 切换AI解析显示状态
+  toggleAiAnalysis(): void {
+    if (this.aiAnalysis) {
+      this.showAiAnalysis = !this.showAiAnalysis;
+    }
   }
 }
