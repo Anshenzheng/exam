@@ -7,7 +7,7 @@ import { WrongProblem } from '../models/wrong-problem.model';
   providedIn: 'root'
 })
 export class WrongProblemService {
-  private apiUrl = 'http://192.168.1.20:8080/api/wrong-problems';
+  private apiUrl = 'http://localhost:8080/api/wrong-problems';
 
   constructor(private http: HttpClient) { }
 

@@ -8,7 +8,7 @@ import { Problem } from '../models/problem.model';
   providedIn: 'root'
 })
 export class ProblemService {
-  private apiUrl = 'http://192.168.1.20:8080/api/problems'; // 更改为192.168.1.20
+  private apiUrl = 'http://localhost:8080/api/problems'; // 更改为localhost
 
   constructor(private http: HttpClient) { }
 

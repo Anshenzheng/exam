@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class LeaderboardService {
-  private apiUrl = 'http://192.168.1.20:8080/api/leaderboard';
+  private apiUrl = 'http://localhost:8080/api/leaderboard';
 
   constructor(private http: HttpClient) { }
 

@@ -7,7 +7,7 @@ import { ExamStatistics } from '../models/exam-statistics.model';
   providedIn: 'root'
 })
 export class StatisticsService {
-  private apiUrl = 'http://192.168.1.20:8080/api/statistics';
+  private apiUrl = 'http://localhost:8080/api/statistics';
 
   constructor(private http: HttpClient) { }
 
