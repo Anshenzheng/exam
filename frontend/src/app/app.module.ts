@@ -27,6 +27,9 @@ import { AuthGuard } from './services/auth.guard';
 import { HttpErrorInterceptor } from './services/http-error.interceptor';
 import { JwtInterceptor } from './services/jwt.interceptor';
 
+// Pipes
+import { MarkdownPipe } from './pipes/markdown.pipe';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -39,7 +42,8 @@ import { JwtInterceptor } from './services/jwt.interceptor';
     ExamHistoryComponent,
     HomeComponent,
     PracticeComponent,
-    ExamDetailComponent // 新增声明
+    ExamDetailComponent, // 新增声明
+    MarkdownPipe // 新增声明
   ],
   imports: [
     BrowserModule,

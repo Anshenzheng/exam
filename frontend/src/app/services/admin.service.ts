@@ -10,7 +10,7 @@ import { UserDTO } from '../models/user-dto.model';
   providedIn: 'root'
 })
 export class AdminService {
-  private apiUrl = 'http://192.168.1.20:8080/api/admin';
+  private apiUrl = 'http://localhost:8080/api/admin';
 
   constructor(private http: HttpClient) { }
 

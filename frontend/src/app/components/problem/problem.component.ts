@@ -1,5 +1,9 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Problem } from '../../models/problem.model';
+import { AiAnalysisService } from '../../services/ai-analysis.service';
+import { AuthService } from '../../services/auth.service';
+import { catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
 
 @Component({
   selector: 'app-problem',
@@ -16,8 +20,17 @@ export class ProblemComponent implements OnInit {
   userAnswer = '';
   isSubmitted = false;
   isAnswerCorrect = false; // 新增：标记答案是否正确
+  
+  // AI解析相关
+  showAiAnalysis = false;
+  aiAnalysisContent: string = '';
+  isAiAnalysisLoading = false;
+  aiAnalysisError = false;
 
-  constructor() { }
+  constructor(
+    private aiAnalysisService: AiAnalysisService,
+    public authService: AuthService
+  ) { }
 
   ngOnInit(): void {
   }
@@ -121,5 +134,44 @@ export class ProblemComponent implements OnInit {
     this.showAnswer = false;
     this.isSubmitted = false;
     this.isAnswerCorrect = false; // 重置答案正确性标记
+    this.showAiAnalysis = false;
+    this.aiAnalysisContent = '';
+    this.isAiAnalysisLoading = false;
+    this.aiAnalysisError = false;
+  }
+
+  // AI解析相关方法
+  toggleAiAnalysis(): void {
+    if (!this.problem) return;
+    
+    if (!this.showAiAnalysis) {
+      // 如果未显示，先获取AI解析内容
+      this.getAiAnalysis();
+    } else {
+      // 如果已显示，直接隐藏
+      this.showAiAnalysis = false;
+    }
+  }
+
+  getAiAnalysis(): void {
+    if (!this.problem || !this.authService.isLoggedIn()) return;
+    
+    this.isAiAnalysisLoading = true;
+    this.aiAnalysisError = false;
+    
+    this.aiAnalysisService.getAiAnalysis(this.problem)
+      .pipe(
+        catchError(error => {
+          console.error('获取AI解析失败:', error);
+          this.aiAnalysisError = true;
+          this.isAiAnalysisLoading = false;
+          return of('获取AI解析失败，请稍后重试。');
+        })
+      )
+      .subscribe((analysis: string) => {
+        this.aiAnalysisContent = analysis;
+        this.showAiAnalysis = true;
+        this.isAiAnalysisLoading = false;
+      });
   }
 }
