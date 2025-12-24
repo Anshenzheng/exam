@@ -27,3 +27,11 @@ spring:
 jwt:
   secret: exam_system_secret_key_abcdefghijklmnopqrstuvwxyz
   expiration: 86400
+
+# DeepSeek AI配置
+deepseek:
+  api-key: "sk-c87eb1e228e14ada882db9eaed0cb5dd"  # 请替换为你的DeepSeek API密钥
+  base-url: "https://api.deepseek.com"  # DeepSeek API基础地址
+  model: "deepseek-chat"  # 使用的模型名称
+  temperature: 0.7  # 温度参数，控制生成内容的随机性
+  max-tokens: 2000  # 最大生成令牌数

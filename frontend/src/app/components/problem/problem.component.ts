@@ -1,5 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Problem } from '../../models/problem.model';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-problem',
@@ -16,8 +18,11 @@ export class ProblemComponent implements OnInit {
   userAnswer = '';
   isSubmitted = false;
   isAnswerCorrect = false; // 新增：标记答案是否正确
+  isAiLoading = false;
+  aiAnalysis: string | null = null;
+  aiAnalysisHtml: string | null = null;
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
   ngOnInit(): void {
   }
@@ -115,11 +120,63 @@ export class ProblemComponent implements OnInit {
     this.showAnswer = true;
   }
 
+  getAiAnalysis(): void {
+    if (!this.problem) return;
+    
+    this.isAiLoading = true;
+    this.http.post(`${environment.apiUrl}/problems/ai-analysis`, this.problem).subscribe(
+      (response: any) => {
+        if (response.success) {
+          this.aiAnalysis = response.analysis;
+          this.aiAnalysisHtml = this.markdownToHtml(response.analysis);
+        } else {
+          alert('AI解析失败: ' + response.message);
+        }
+        this.isAiLoading = false;
+      },
+      (error) => {
+        console.error('AI解析请求失败:', error);
+        alert('AI解析请求失败，请稍后重试');
+        this.isAiLoading = false;
+      }
+    );
+  }
+
+  hideAiAnalysis(): void {
+    this.aiAnalysis = null;
+    this.aiAnalysisHtml = null;
+  }
+
+  markdownToHtml(markdown: string): string {
+    // 简单的Markdown转换，支持标题、列表、粗体等
+    let html = markdown;
+    
+    // 标题
+    html = html.replace(/^### (.*)$/gm, '<h3>$1</h3>');
+    html = html.replace(/^## (.*)$/gm, '<h2>$1</h2>');
+    html = html.replace(/^# (.*)$/gm, '<h1>$1</h1>');
+    
+    // 粗体
+    html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    
+    // 列表
+    html = html.replace(/^- (.*)$/gm, '<li>$1</li>');
+    html = html.replace(/(<li>.*<\/li>)/g, '<ul>$1</ul>');
+    
+    // 换行
+    html = html.replace(/\n/g, '<br>');
+    
+    return html;
+  }
+
   reset(): void {
     this.selectedOptions = [];
     this.userAnswer = '';
     this.showAnswer = false;
     this.isSubmitted = false;
     this.isAnswerCorrect = false; // 重置答案正确性标记
+    this.aiAnalysis = null;
+    this.aiAnalysisHtml = null;
+    this.isAiLoading = false;
   }
 }
